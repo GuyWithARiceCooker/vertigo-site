@@ -1,0 +1,39 @@
+name: Publish word-retain
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "jekyll/**"
+      - ".github/workflows/word-retain.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: jekyll
+
+      - name: Build
+        working-directory: jekyll
+        run: bundle exec jekyll build --destination "$GITHUB_WORKSPACE/word-retain"
+
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A word-retain
+          if git diff --cached --quiet; then
+            echo "No site changes."
+          else
+            git commit -m "Publish the blog at /word-retain."
+            git push
+          fi
