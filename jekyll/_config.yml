@@ -1,0 +1,19 @@
+title: My Blog
+description: Thoughts, ideas, and creative projects.
+author: GuyWithARiceCooker
+url: https://justvertigo.com
+baseurl: /word-retain
+
+markdown: kramdown
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-paginate
+
+header_pages:
+  - about.md
+  - archive.md
+
+paginate: 10
+paginate_path: "/page:num/"
