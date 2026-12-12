@@ -1,4 +1,4 @@
-name: Publish word-retain
+name: Publish blog
 
 on:
   workflow_dispatch:
@@ -24,16 +24,38 @@ jobs:
 
       - name: Build
         working-directory: jekyll
-        run: bundle exec jekyll build --destination "$GITHUB_WORKSPACE/word-retain"
+        run: bundle exec jekyll build --baseurl "" --destination /tmp/jekyll-site
 
       - name: Publish
         run: |
+          set -euo pipefail
+          if [ ! -f retain/index.html ]; then
+            mkdir -p retain
+            cp index.html retain/index.html
+          fi
+          cp -a /tmp/jekyll-site/. "$GITHUB_WORKSPACE/"
+          rm -rf word-retain
+          mkdir -p word-retain
+          cat > word-retain/index.html << 'EOF'
+          <!DOCTYPE html>
+          <html lang="hu">
+          <head>
+            <meta charset="utf-8">
+            <meta http-equiv="refresh" content="0; url=https://justvertigo.com/">
+            <link rel="canonical" href="https://justvertigo.com/">
+            <title>A blog a főoldalon van</title>
+          </head>
+          <body>
+            <p><a href="https://justvertigo.com/">A blog a főoldalra került.</a></p>
+          </body>
+          </html>
+          EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A word-retain
+          git add -A index.html about.html archive.html feed.xml assets retain word-retain
           if git diff --cached --quiet; then
             echo "No site changes."
           else
-            git commit -m "Publish the blog at /word-retain."
+            git commit -m "Publish the Jekyll blog on the homepage."
             git push
           fi
