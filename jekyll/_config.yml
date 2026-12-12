@@ -2,7 +2,7 @@ title: My Blog
 description: Thoughts, ideas, and creative projects.
 author: GuyWithARiceCooker
 url: https://justvertigo.com
-baseurl: /word-retain
+baseurl: ""
 
 markdown: kramdown
 theme: minima
