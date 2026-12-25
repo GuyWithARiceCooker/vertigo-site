@@ -48,17 +48,35 @@
       height: 100%;
       border: 0;
     }
-    .ig-container {
+    .ig-card {
       max-width: 400px;
       margin: 2.5rem auto;
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      background: #fff;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.2s ease;
     }
-    .ig-container iframe {
+    .ig-card:hover {
+      transform: translateY(-2px);
+    }
+    .ig-card img {
       width: 100%;
-      height: 700px;
-      border: 0;
+      display: block;
+    }
+    .ig-card-footer {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+    .ig-logo {
+      width: 22px;
+      height: 22px;
     }
     a {
       color: #1a73e8;
@@ -99,15 +117,23 @@
 
   <hr>
 
-  <div class="ig-container">
-    <iframe src="https://www.instagram.com/reel/Df6awNBhhtf/embed/" 
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" 
-            allowfullscreen 
-            scrolling="no"></iframe>
-  </div>
-
-  <p style="text-align:center; font-size:0.9rem; color:#666;">
-    <a href="https://www.instagram.com/reel/Df6awNBhhtf/" target="_blank" rel="noopener">Megnyitás Instagramon</a>
-  </p>
+  <a class="ig-card" href="https://www.instagram.com/reel/Df6awNBhhtf/" target="_blank" rel="noopener">
+    <img src="https://scontent-gru2-1.cdninstagram.com/v/t51.82787-15/902825633_17915932815661755_5562868451918421388_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAzMzY1NDA3Nzk5MjA4MjI3MTE3OTE1OTMyODA5NjYxNzU1.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjU0MC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMuIUFiQ1F0N2tIWG9XIn0%3D&_nc_ohc=-Wfwzx_usMwQ7kNvwH9-GG1&_nc_oc=AdpDASm7llap-_5lhaqqvGOodylkjoKafRF6I9VEs2p91INMeXkU7rz6Sr0-9VYssCg&_nc_zt=23&_nc_ht=scontent-gru2-1.cdninstagram.com&_nc_gid=xq9Rx3L4ewD3yA39UiS24g&_nc_ss=79b8c&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQWZKGc2yReBAFZotkPKxlb7OrrSK9HvaxAj7xWR-Dqmhw&oe=6B347EDC" alt="Too Much to Process - Instagram Reel">
+    <div class="ig-card-footer">
+      <svg class="ig-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" fill="url(#ig-grad)"/>
+        <defs>
+          <linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#feda75"/>
+            <stop offset="25%" stop-color="#fa7e1e"/>
+            <stop offset="50%" stop-color="#d62976"/>
+            <stop offset="75%" stop-color="#962fbf"/>
+            <stop offset="100%" stop-color="#4f5bd5"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span><strong>@julianthorne777</strong> · Megnyitás Instagramon</span>
+    </div>
+  </a>
 </body>
 </html>
